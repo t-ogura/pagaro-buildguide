@@ -15,6 +15,7 @@ KBDfans の Agar Mini ケースに入る、AMOLED タッチ画面とトラック
 - `assets/photos/` … 組み立て写真
 - `assets/diagrams/` … 説明図
 - `assets/models/` … 3D ビューア用の印刷品の STL
+- `assets/screen/` … キーボードの画面の画像
 
 ローカルで確認する場合は、このフォルダーで `python -m http.server 8000` を実行し、`http://localhost:8000/` を開きます。
 
@@ -29,6 +30,7 @@ KBDfans の Agar Mini ケースに入る、AMOLED タッチ画面とトラック
 - 工程の図は、作者の KiCad データを KiCad でレンダリングしたものです。図中の小さな部品（抵抗、コンデンサ、ダイオードなど）の形は、KiCad の標準ライブラリの 3D モデルです。
 - トラックボール LED の向きの図は、Worldsemi の WS2812B-2020 のデータシートの上面図をもとに描いたものです。
 - 写真は作者が撮ったものです。
+- `assets/screen/` の画面の画像は、ファームウェア（[rmk-keyboard-pagaro](https://github.com/t-ogura/rmk-keyboard-pagaro) v0.2.0）の画面のプログラムを PC で動かして描いたものです。
 - `vendor/` の Three.js は MIT ライセンスです（`vendor/LICENSE-three.txt`）。
 
 図の出典は、ページ内の「図とモデルの出典」にも書いています。
