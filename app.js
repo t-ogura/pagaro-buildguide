@@ -32,7 +32,7 @@ const extras=[['case','Agar Mini ケース（KBDfans）','1','色は 12 色。�
 const optional=[['keyled','キー LED SK6812MINI-E','36','キー LED を付けるとき（ページ上部で選びます）','led'],
 ['sideled','外周 LED SK6812SIDE-A','8','基板の縁に付ける横向きの LED。キー LED を付けるときだけ付けられます（工程 8）。予備があると安心です','led'],
 ['platefoam','プレート用静音フォーム','1 セット','TALPKEYBOARD の「Kelowna プレート用静音フォーム（1Ux40）3枚セット」。プレートの裏（基板側）に貼ります'],
-['foam','ケースの底のフォーム','1','遊舎工房のレーザーカットで作ります'],
+['foam','ケースの底のフォーム','1','厚さ 2 mm。公開データ（<a href="https://github.com/t-ogura/pagaro-case-data/blob/main/v0.1/foam/foam_bottom_2mm.svg" target="_blank" rel="noopener">foam_bottom_2mm.svg</a>）を遊舎工房のレーザーカットに出して作ります。出し方は<a href="https://github.com/t-ogura/pagaro-case-data#foamフォーム遊舎工房のレーザーカット用" target="_blank" rel="noopener">データのリポジトリの説明</a>にあります'],
 ['cushion','クッションフォーム（スイッチの下）','1 パック','TALPKEYBOARD の「Kelowna スイッチ用クッションフォーム（0.5mm/120pcs/キースポロン）」。基板の表側にキーごとに貼り、Mill-Max のキーとの高さの差（0.2 mm）を吸収できます']];
 // 入手先: id -> [[表示名, URL], ...]（2026-12-15 に各ページを開いて確認）
 const links={case:[['KBDfans','https://kbdfans.com/products/agar-mini-keyboard-case']],
@@ -69,7 +69,7 @@ const OPEN='<span class="open-tag">確認中</span>';
 const steps=[
 {title:'準備と基板の確認',
  body:'<p>同梱物と、別途用意する部品を<a href="#parts">2. 必要な部品</a>で照合します。キー LED を付けるかどうかを、ページ上部で選んでください。</p><ol><li><b>Main 基板</b>：キーボード本体の基板。スイッチ、エンコーダ、トラックボールが載ります。</li><li><b>MCU 基板</b>：PGA2350 と AMOLED パネルが載る小さな基板。Main 基板の中央の穴の上に重ねます。</li><li><b>ドーター基板</b>：ケースの USB-C を受け持つ細長い基板。ポゴピンで Main 基板とつながります。</li></ol><p>作業中は USB を外しておきます。はんだ付けで Main 基板を裏返すときは、AMOLED パネルを外しておいてください。</p>',
- note:'図は KiCad の基板データを 3D レンダリングしたものです。黒い基板・白いシルクで描いています。FFC コネクタ・AMOLED コネクタ・USB-C などは形のデータがないため描いていません（パッドだけ見えます）。写真は作者の機体です。印刷品がピンクのものもありますが、お付けする印刷品は黒の PETG です。',
+ note:'図は KiCad の基板データを 3D レンダリングしたものです。黒い基板・白いシルクで描いています。FFC コネクタ・AMOLED コネクタ・USB-C などは形のデータがないため描いていません（パッドだけ見えます）。写真は作者の機体です。写真の印刷品の色は作者の機体のもので、印刷オプションの色は選べます（1. ケースと印刷品）。',
  figs:[R('main-top','Main 表','Main 基板の表側（スイッチを挿す面）'),R('main-bottom','Main 裏','Main 基板の裏側（はんだ付けする面）'),R('mcu-top','MCU 表','MCU 基板の表側','A：AMOLED コネクタ　R：RESET　B：BOOT'),R('mcu-bottom','MCU 裏','MCU 基板の裏側（PGA2350 を付ける面）','U：PGA2350　1：コンスルーの 1 番ピン'),R('daughter-top','ドーター','ドーター基板（パネルに付いた状態）','USB：USB-C　P：ポゴピン　J3：未使用（将来の無線用）'),P('main-bare-bottom.webp','写真','はんだ付けを始める前の Main 基板の裏側。中央の窓の中に LED 基板が付いています（工程 9 で折り取ります）')]},
 {title:'キースイッチのソケット',
  body:'<ol><li>Kailh ホットスワップソケットを、Main 基板の<b>裏側</b>に 34 個はんだ付けします。シルクの枠に合わせます。</li><li><b>M の 2 か所（E と Shift）にはソケットを付けません</b>。ここは次の工程で Mill-Max を付けます。</li></ol>',
