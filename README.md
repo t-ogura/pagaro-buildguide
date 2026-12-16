@@ -9,6 +9,7 @@ KBDfans の Agar Mini ケースに入る、AMOLED タッチ画面とトラック
 ビルド不要の静的サイトです。`index.html` をそのまま GitHub Pages で配信します。
 
 - `index.html` / `style.css` / `app.js` … ページ本体、部品表、組み立て手順
+- `keymap.js` … 初めのキーマップの図（ファームウェア v0.2.0 のキーマップと同じ）
 - `viewer.js` / `vendor/` … 印刷品の 3D ビューア（Three.js を同梱）
 - `assets/steps/` … 工程ごとの基板の 3D レンダリングと、印の座標（`figs.js`）
 - `assets/photos/` … 組み立て写真

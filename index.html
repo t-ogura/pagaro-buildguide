@@ -1,6 +1,6 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Pagaro（Agar Mini ケース用、画面とトラックボール付きキーボード）の組み立てガイド。"><title>Pagaro — Build guide</title><link rel="stylesheet" href="style.css?v=5"><script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/addons/"}}</script></head>
-<body><header><a class="brand" href="#"><img src="assets/logo.png" width="640" height="276" alt="Pagaro"><span>ビルドガイド</span></a><nav><a href="#case">ケースと印刷品</a><a href="#parts">部品</a><a href="#assembly">組み立て手順</a><a href="#firmware">ファームウェア</a><a href="#cad">3Dモデル</a></nav><span class="badge">v0.1 基板 / プレビュー</span></header>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Pagaro（Agar Mini ケース用、画面とトラックボール付きキーボード）の組み立てガイド。"><title>Pagaro — Build guide</title><link rel="stylesheet" href="style.css?v=8"><script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/addons/"}}</script></head>
+<body><header><a class="brand" href="#"><img src="assets/logo.png" width="640" height="276" alt="Pagaro"><span>ビルドガイド</span></a><nav><a href="#case">ケースと印刷品</a><a href="#parts">部品</a><a href="#assembly">組み立て手順</a><a href="#firmware">ファームウェア</a><a href="#keymap">キーマップ</a><a href="#cad">3Dモデル</a></nav><span class="badge">v0.1 基板 / プレビュー</span></header>
 <main><section class="hero"><div><h1>Pagaro<br>ビルドガイド</h1><p class="intro">KBDfans Agar Mini のケースに入る、AMOLED タッチ画面とトラックボール付きのキーボード、Pagaro の組み立て手順です。</p><a class="primary" href="#assembly">組み立て手順へ</a><a class="subtle" href="#parts">必要なものを確認</a><div class="facts"><span><b>36</b> キー＋エンコーダ 2 個</span><span><b>2.1″</b> AMOLED タッチ画面</span><span><b>PAW3222</b> トラックボール</span><span><b>有線</b> USB-C / Vial 対応</span></div></div><div class="hero-art"><img src="assets/hero.webp" width="2000" height="1333" alt="黒い Agar Mini ケースに組んだ Pagaro。中央に画面、右手前にトラックボール、手前に 2 つのノブ"><span>完成例（黒いケース、キー LED あり）。画面のまわりがディスプレイのエンクロージャー、右手前がトラックボールケース、手前の 2 つがノブです。</span></div></section>
 <section class="notice"><strong>はじめに</strong><p>表面実装の小さな部品（LED、ピンヘッダー、FFC）のはんだ付けに慣れた方向けのガイドです。作業中は USB を外してください。この版はプレビューです。<span class="open-tag">確認中</span>の印がある所は、作者の機体でまだ確かめていないか、決まっていない所です。</p><a href="https://github.com/t-ogura/rmk-keyboard-pagaro" target="_blank" rel="noopener">ファームウェアのリポジトリ</a></section>
 <section class="power-section"><div><h2>キー LED</h2><p>キーを光らせるかどうかで、部品と手順を切り替えます。<br>キー LED は同梱していません（<a href="https://shop.yushakobo.jp/products/sk6812mini-e-10" target="_blank" rel="noopener">遊舎工房</a>などで買えます）。</p></div><div class="power" role="group" aria-label="キー LED"><button data-power="on" aria-pressed="true"><b>付ける</b><span>SK6812MINI-E × 36 / 裏から逆付け</span></button><button data-power="off" aria-pressed="false"><b>付けない</b><span>光らせない / 動作は同じ</span></button></div></section>
@@ -14,8 +14,86 @@
 <h3 class="case-list-title">印刷品</h3><p class="list-note">「表示」で下の 3D ビューアに表示します。印刷するか注文するかは<a href="#case">1. ケースと印刷品</a>を参照してください。</p><div id="case-list"></div><details><summary>工具</summary><p>はんだごて（細いこて先）、はんだ（0.5 mm くらいの細いもの）、フラックス、ピンセット、テスター、拡大鏡、ニッパー、やすり、M2 用のドライバー、IPA（フラックスの拭き取り用）。トラックボール LED には、ホットエアーかホットプレートがあると確実です。</p></details></section>
 <section id="assembly"><div class="section-heading"><div><h2>3. 組み立て手順</h2></div><span id="progress"></span></div><div class="assembly-layout"><aside id="steps" aria-label="工程一覧"></aside><article id="step-content" aria-live="polite"></article></div></section>
 <section id="firmware"><div class="section-heading"><div><h2>4. ファームウェア</h2></div><p>ファームウェアは公開リポジトリの Releases から入手します。</p></div><div class="case-routes"><article><h3>書き込み方</h3><ol class="plain"><li>キーボードを PC に<b>直接</b> USB でつなぎます（KVM やブリッジ経由では書き込めません）。</li><li>書き込みモードに入れます。<ul><li><b>初めての PGA2350：</b>何もしなくても <code>RP2350</code> というドライブが出ます。</li><li><b>ファームウェアが動いているとき：</b>右下のキーと右上のキーを押したまま、左上のキーを押します。</li><li><b>動かないとき：</b>USB を抜き、MCU 基板の BOOT を押したまま USB を挿して、BOOT を離します。</li></ul></li><li><code>RP2350</code> ドライブに UF2 ファイルをコピーします。終わると自動で再起動します。</li></ol></article>
-<article><h3>ファイルと設定</h3><p>書き込むファイルは <code>pagaro.uf2</code> です。画面の配色は、画面（Display の Theme）で、Agar Mini のケースの 12 色に合わせたテーマから選べます。</p><p>キーマップは <a href="https://get.vial.today/" target="_blank" rel="noopener">Vial</a> で変更できます。トラックボールや LED、レイヤーの名前と役割（スクロール、マウス）は画面で設定します。</p><a class="primary" href="https://github.com/t-ogura/rmk-keyboard-pagaro/releases/latest" target="_blank" rel="noopener">最新のリリースを開く</a></article></div></section>
-<section id="cad"><div class="section-heading"><div><h2>5. 印刷品の3Dモデル</h2></div><p>ドラッグで回転、スクロールで拡大できます。</p></div><div class="viewer-layout"><div class="viewer-panel"><label for="model">表示する部品</label><select id="model"><option value="trackball_case">トラックボールケース</option><option value="amoled_mount">ディスプレイのエンクロージャー</option><option value="amoled_button">エンクロージャー用のボタン</option><option value="knob_a_dome">ノブ（A：ドーム）</option><option value="spacer_2_5">スペーサー 2.5 mm</option><option value="plate">トッププレート 1.5 mm</option></select><div class="view-buttons"><button data-view="iso">斜め</button><button data-view="top">上から</button><button data-view="bottom">下から</button></div><p>作者の設計データ（STEP）から変換した形状です。各部品を単独で表示します。</p><a id="model-download" href="assets/models/trackball_case.stl?v=2" download>表示中のSTLを保存</a></div><div id="viewport"><span id="viewer-status">3Dモデルを読み込み中…</span></div></div></section>
-<section id="credits"><div class="section-heading"><div><h2>6. 図とモデルの出典</h2></div></div><div class="credits"><p><b>基板</b>　作者の KiCad データ（v0.1）を KiCad 10 でレンダリング。黒い基板・白いシルクで描いています。形のデータがない部品（FFC コネクタ、AMOLED コネクタ、USB-C、ポゴ）は描いていません。番号の印は、基板データの部品の座標から置いています。</p><p><b>印刷品</b>　作者の設計データ（STEP）を FreeCAD で STL に変換したものです。</p><p><b>写真</b>　作者の完成品と、組み立て中の写真です。</p><p><b>参考にしたサイト</b>　このガイドの構成と作り方は、作者の Featherio のビルドガイドを元にしています。そのガイドが参考にしたサイトは次のとおりです。画像やコードは転載していません。</p><ul class="refs"><li><a href="https://te9no.github.io/NarehatePlayground/guides/equinox/" target="_blank" rel="noopener">NarehatePlayground のビルドガイド（te9no 氏）</a></li><li><a href="https://note.com/karakuri_plus/n/n63c9c0c66ec6" target="_blank" rel="noopener">karakuri_plus 氏の note 記事</a></li></ul></div></section>
+<article><h3>ファイルと設定</h3><p>書き込むファイルは <code>pagaro.uf2</code> です。画面の配色は、画面（Display の Theme）で、Agar Mini のケースの 12 色に合わせたテーマから選べます。</p><p>キーマップは <a href="https://get.vial.today/" target="_blank" rel="noopener">Vial</a> で変更できます。トラックボールや LED、レイヤーの名前と役割（スクロール、マウス）は画面で設定します。初めのキーマップと設定の変え方は<a href="#keymap">5. キーマップと設定</a>にあります。</p><a class="primary" href="https://github.com/t-ogura/rmk-keyboard-pagaro/releases/latest" target="_blank" rel="noopener">最新のリリースを開く</a></article></div></section>
+<section id="keymap"><div class="section-heading"><div><h2>5. キーマップと設定</h2></div><p>書き込んだ直後の状態と、設定の変え方です。どの設定もキーボードに保存され、電源を切っても残ります。</p></div>
+<div class="case-routes"><article><h3>Vial で変えるもの</h3><ul class="km-list"><li>キーマップ（8 レイヤー）と、エンコーダを回したときの動き</li><li>コンボ、マクロ、タップダンス</li><li>長押しの判定（QMK Settings）</li><li>トラックボール用のキー（User タブ）</li></ul><p><a href="https://get.vial.today/" target="_blank" rel="noopener">Vial</a> を開いてキーボードをつなぐと、自動で認識します。キーマップを変える前に、<b>左上と右上のキー（Q と P）を同時に押して</b>ロックを解除します。変えた内容は、すぐキーボードに保存されます。「File → Save current layout」で、控えをファイルに残せます。</p></article>
+<article><h3>画面で変えるもの</h3><ul class="km-list"><li>トラックボールの速さ、スクロール、オートマウス</li><li>LED の光り方、色、明るさ、速さ</li><li>画面の明るさ、暗くなるまでの時間、テーマ</li><li>レイヤーの名前と役割（スクロール、マウス）</li></ul><p>ホーム画面の下にある 3 つのカード（<b>BALL</b>、<b>DISPLAY</b>、<b>LED</b>）をタップすると、設定のシートが開きます。閉じるときは右上の ×、またはシートの上の部分を下へ引きます。変えた設定は、数秒後に保存されます。</p></article></div>
+
+<h3 class="km-h">初めのキーマップ</h3>
+<p class="km-lead">レイヤーを選ぶと、そのレイヤーのキーが出ます。</p>
+<div id="keymap-tabs" class="fig-tabs" role="tablist" aria-label="レイヤーの切り替え"></div>
+<p class="km-hint">図は横にスクロールできます。</p><div class="keymap-wrap"><div id="keymap-board" class="keymap"></div></div>
+<p id="keymap-desc" class="km-desc"></p>
+<ul class="km-legend"><li><span class="sw th"></span>下の小さな文字：長押ししたときの動き（L1 などはレイヤー）</li><li><span class="sw held"></span>そのレイヤーを出すために押したままにするキー</li><li><span class="sw t"></span>空欄：下のレイヤー（ふつうは Base）のキーがそのまま効く</li><li><span class="sw mouse"></span>マウスのボタン</li><li><span class="sw knob"></span>エンコーダ（ノブ）の押し込み</li></ul>
+<div class="callout">記号は、PC のキーボードの設定が<b>日本語（JIS）配列</b>のときの文字です。US 配列の設定では、記号のキーが別の記号になります。Number の「Shift+0」（※）は元にしたキーマップから写したままのキーで、JIS 配列では文字が出ないことがあります。Vial で好きなキーに替えてください。</div>
+<p class="fine">右下のキーと右上のキーを押したまま左上のキーを押すと、書き込みモードに入ります（4. ファームウェア）。</p>
+
+<h3 class="km-h">長押しとコンボ</h3>
+<p>13 個のキー（A、D、K、-、Z、X、C、,、.、/ と、親指の Space、半角/全角、Enter）は、<b>短く押すと文字、長く押すと Ctrl などの修飾キーやレイヤー</b>になります。初めは、300 ms 押し続けると長押しです。長押しのキーを押したまま別のキーを押して離したときは、300 ms たっていなくても長押しの側になります（Permissive hold）。例えば A を押したまま C を押して離すと、Ctrl + C です。</p>
+<p>長押しになるまでの時間と判定の方法は、Vial の「QMK Settings」で変えられます（Tapping term、Permissive hold など）。13 個のキーすべてに効きます。</p>
+<table class="kv-table"><thead><tr><th>同時に押すキー（コンボ）</th><th>出るもの</th></tr></thead><tbody>
+<tr><td>S ＋ D</td><td>Tab（Base のときだけ）</td></tr><tr><td>D ＋ F</td><td>Shift ＋ Tab</td></tr>
+<tr><td>Z ＋ X</td><td>Win</td></tr><tr><td>Z ＋ C</td><td>Alt</td></tr>
+<tr><td>/ ＋ .</td><td>Win（右）</td></tr><tr><td>/ ＋ ,</td><td>Alt（右）</td></tr></tbody></table>
+<p class="fine">50 ms 以内に押すと同時とみなします。コンボは Vial の「Combos」タブで変えられます。Win は、Mac では ⌘ です。</p>
+
+<h3 class="km-h">エンコーダ（ノブ）</h3>
+<table class="kv-table"><thead><tr><th></th><th>回す</th><th>押す</th></tr></thead><tbody>
+<tr><td>左のノブ</td><td>音量</td><td>ミュート</td></tr>
+<tr><td>中央のノブ</td><td>マウスのホイール（上下のスクロール）</td><td>中クリック</td></tr>
+<tr><td>右下のキーを押したまま（LED settings）</td><td>左：LED の速さ、中央：LED の明るさ</td><td>（Base と同じ）</td></tr></tbody></table>
+<p class="fine">回したときの動きは Vial のキーマップの下に並ぶエンコーダの欄で、押し込みはキーマップの最下段のキーで、レイヤーごとに変えられます。</p>
+
+<h3 class="km-h" id="scroll-layer">スクロールレイヤー</h3>
+<p><b>スクロールのレイヤー（初めはレイヤー 3「Scroll」）が出ている間は、ボールを転がすとページがスクロールします。</b>キーを離してレイヤーが消えると、ポインタの移動に戻ります。マウスのホイールの代わりです。</p>
+<ol class="km-steps"><li><b>D</b>、<b>K</b>、親指の<b>半角/全角</b>のどれかを押したままにします（短く押したときは、ふつうに D、K、半角/全角 が入ります）。</li><li>ボールを縦に転がすと上下に、横に転がすと左右にスクロールします。</li><li>押したまま、右手で次のキーも使えます：<b>H</b> 戻る、<b>-</b> 進む、<b>J</b>・<b>L</b> 左・右クリック、<b>I</b> 中クリック、<b>Y</b>・<b>P</b> 仮想デスクトップの左・右、<b>U</b> タスクビュー（Windows）。</li></ol>
+<table class="kv-table"><thead><tr><th>したいこと</th><th>方法</th></tr></thead><tbody>
+<tr><td>スクロールの速さを変える</td><td>画面：BALL → Trackball の <b>Scroll</b> タブ → Scroll speed（Slowest〜Fastest の 5 段階。初めは Normal）</td></tr>
+<tr><td>横のスクロールを止める</td><td>同じタブの Horizontal scroll を切る（初めは入）</td></tr>
+<tr><td>上下の向きを逆にする</td><td>Trackball の <b>Ball</b> タブの Invert Y（ポインタの上下も逆になります）</td></tr>
+<tr><td>どのレイヤーでもボールでスクロールする</td><td>Ball タブで Pointer を <b>Scroll</b> にする（戻すときは Pointer）。Vial の User タブの「Scroll toggle」キーでも切り替えられます</td></tr>
+<tr><td>好きなキーを押している間だけスクロールする</td><td>Vial の User タブの「<b>Scroll hold</b>」を好きな位置に置く（どのレイヤーでも効きます）</td></tr>
+<tr><td>スクロールにするレイヤーを変える</td><td>画面：DISPLAY → Display の <b>Layers</b> タブ → レイヤーをタップ → Role で Scroll。None にすると、スクロールのレイヤーはなくなります</td></tr></tbody></table>
+<div class="callout">役割（Role）を移しても、<b>レイヤーを出すキーは変わりません</b>。例えば Function（1）を Scroll にすると、Space を押している間にボールがスクロールします。D、K、半角/全角 は、これまでどおりレイヤー 3 を出しますが、レイヤー 3 はスクロールしないふつうのレイヤーになります。キーを付け替えるときは Vial を使います。</div>
+
+<h3 class="km-h" id="auto-mouse">オートマウスレイヤー</h3>
+<p><b>ボールを動かすと、マウスのレイヤー（初めはレイヤー 4「Mouse」）が自動で出ます。</b>このレイヤーでは、右手の <b>J が左クリック、L が右クリック、I が中クリック</b>です。ほかのキーは Base と同じです。キーボードから手を離さずに、ボールを動かしてそのままクリックできます。</p>
+<p>マウスのレイヤーは、次のどちらかで消えて、文字のキーに戻ります。</p>
+<ul class="km-list"><li><b>ボールが止まってから、決まった時間がたったとき</b>（初めは 1 秒）。</li><li><b>マウスのボタン以外のキー（文字など）を押したとき</b>。すぐに消え、押したキーはふつうに入力されます。</li></ul>
+<p>Ctrl、Shift、Alt、Win を押しても消えません。<b>Ctrl ＋ クリック</b>や <b>Shift ＋ クリック</b>ができます（A や Z などを長押しした修飾キーも同じです）。スクロールのレイヤーを押している間は、ボールを動かしてもマウスのレイヤーは出ません。</p>
+<div class="callout warning"><b>ボールを止めてすぐ（初めは 1 秒以内）に J、L、I を打つと、文字ではなくクリックになります。</b>文字を打つ前に少し待つか、ほかの文字を先に打ちます。気になるときは、戻るまでの時間を短く（0.5 秒など）するか、オートマウスを切ります。</div>
+<table class="kv-table"><thead><tr><th>したいこと</th><th>方法</th></tr></thead><tbody>
+<tr><td>オートマウスを切る・入れる</td><td>画面：BALL → Trackball の <b>Auto</b> タブ → Mouse layer when the ball moves（初めは入）。Vial の User タブの「Auto mouse」キーでも切り替えられます</td></tr>
+<tr><td>戻るまでの時間を変える</td><td>同じタブの Back to the keys after（0.5 s、0.75 s、1 s、1.5 s、2 s。初めは 1 s）</td></tr>
+<tr><td>マウスのレイヤーを別のレイヤーにする</td><td>画面：DISPLAY → Display の <b>Layers</b> タブ → レイヤーをタップ → Role で Mouse。マウスの役割はなくせず、別のレイヤーへ移すだけです</td></tr>
+<tr><td>マウスのレイヤーのキーを変える</td><td>Vial で、レイヤー 4（Mouse にしたレイヤー）のキーを変えます</td></tr></tbody></table>
+
+<h3 class="km-h">トラックボールのそのほかの設定</h3>
+<table class="kv-table"><thead><tr><th>設定</th><th>場所</th><th>初めの値</th></tr></thead><tbody>
+<tr><td>ポインタの速さ（CPI）</td><td>Trackball の Ball タブ。− と ＋ で 100 ずつ、スライダー、400／800／1200／1600 のボタン（200〜3200）</td><td>800</td></tr>
+<tr><td>ボールの動き（Pointer／Scroll）</td><td>Ball タブ</td><td>Pointer</td></tr>
+<tr><td>上下の向き（Invert Y）</td><td>Ball タブ</td><td>切</td></tr></tbody></table>
+<p>Vial の <b>User</b> タブには、トラックボール用のキーがあります。初めのキーマップには入っていないので、使うときは好きな位置に置きます。</p>
+<table class="kv-table"><thead><tr><th>User タブのキー</th><th>動き</th></tr></thead><tbody>
+<tr><td>Scroll hold</td><td>押している間、ボールでスクロール</td></tr>
+<tr><td>Scroll toggle</td><td>ボールのスクロールとポインタを切り替え（画面の Pointer／Scroll と同じ）</td></tr>
+<tr><td>CPI − ／ CPI ＋</td><td>CPI を 1600、1200、800、400 の順に下げる／上げる</td></tr>
+<tr><td>Precise hold</td><td>押している間、ポインタが 1/4 の速さになる（細かい作業に）</td></tr>
+<tr><td>Auto mouse</td><td>オートマウスの入／切</td></tr></tbody></table>
+<p class="fine">Scroll toggle、CPI、Auto mouse のキーで変えた値は、画面にも出て保存されます。</p>
+
+<h3 class="km-h">画面の設定</h3>
+<p>ホーム画面には、今のレイヤーの名前、打つ速さ（WPM）、押している修飾キー（CAPS、CTRL、SHIFT、ALT、GUI）が出ます。下の 3 つのカードから設定のシートを開きます。</p>
+<table class="kv-table"><thead><tr><th>カード</th><th>シート</th><th>タブと設定（かっこ内は初めの値）</th></tr></thead><tbody>
+<tr><td>BALL</td><td>Trackball</td><td><b>Ball</b>：CPI（800）、Pointer／Scroll（Pointer）、Invert Y（切）<br><b>Scroll</b>：Scroll speed（Normal）、Horizontal scroll（入）<br><b>Auto</b>：Mouse layer when the ball moves（入）、Back to the keys after（1 s）</td></tr>
+<tr><td>DISPLAY</td><td>Display</td><td><b>Screen</b>：Brightness（25 %）、Dim when idle（1 min）、Turn off when idle（10 min）<br><b>Theme</b>：Agar Mini のケースの 12 色に合わせたテーマ（Black）<br><b>Layers</b>：レイヤーの名前と役割（下）</td></tr>
+<tr><td>LED</td><td>Light studio</td><td><b>Keys</b>、<b>Side</b>、<b>Ball</b>（キー LED、外周 LED、トラックボールの LED）：光り方（Rainbow、Solid、Breathing、Wave、Off、Comet、Reactive、Heatmap。初めは Rainbow）、色、明るさ（70 %）、速さ。Side と Ball は、初めは Keys と同じ光り方です</td></tr></tbody></table>
+<h4 class="km-h4">レイヤーの名前と役割</h4>
+<ol class="km-steps"><li>DISPLAY のカードをタップし、<b>Layers</b> タブを開きます。レイヤー 0〜7 が、名前と役割の印（SCROLL、MOUSE、LED）付きで並びます。初めは 0 Base、1 Function、2 Number、3 Scroll、4 Mouse、5 LED settings、6・7 Spare です。</li><li>変えたいレイヤーをタップします。</li><li><b>Role</b> で None、Scroll、Mouse のどれかを、<b>Name</b> で名前を一覧から選びます。</li><li><b>Done</b> で一覧に戻ります。</li></ol>
+<p class="fine">レイヤー 0（Base）と 5（LED settings）には役割を付けられません。Scroll と Mouse は別々のレイヤーにします。名前は画面に出る見出しで、キーの動きは変わりません。役割を移しても、レイヤーを出すキーは変わりません（Vial で変えます）。</p>
+</section>
+<section id="cad"><div class="section-heading"><div><h2>6. 印刷品の3Dモデル</h2></div><p>ドラッグで回転、スクロールで拡大できます。</p></div><div class="viewer-layout"><div class="viewer-panel"><label for="model">表示する部品</label><select id="model"><option value="trackball_case">トラックボールケース</option><option value="amoled_mount">ディスプレイのエンクロージャー</option><option value="amoled_button">エンクロージャー用のボタン</option><option value="knob_a_dome">ノブ（A：ドーム）</option><option value="spacer_2_5">スペーサー 2.5 mm</option><option value="plate">トッププレート 1.5 mm</option></select><div class="view-buttons"><button data-view="iso">斜め</button><button data-view="top">上から</button><button data-view="bottom">下から</button></div><p>作者の設計データ（STEP）から変換した形状です。各部品を単独で表示します。</p><a id="model-download" href="assets/models/trackball_case.stl?v=2" download>表示中のSTLを保存</a></div><div id="viewport"><span id="viewer-status">3Dモデルを読み込み中…</span></div></div></section>
+<section id="credits"><div class="section-heading"><div><h2>7. 図とモデルの出典</h2></div></div><div class="credits"><p><b>基板</b>　作者の KiCad データ（v0.1）を KiCad 10 でレンダリング。黒い基板・白いシルクで描いています。形のデータがない部品（FFC コネクタ、AMOLED コネクタ、USB-C、ポゴ）は描いていません。番号の印は、基板データの部品の座標から置いています。</p><p><b>印刷品</b>　作者の設計データ（STEP）を FreeCAD で STL に変換したものです。</p><p><b>写真</b>　作者の完成品と、組み立て中の写真です。</p><p><b>参考にしたサイト</b>　このガイドの構成と作り方は、作者の Featherio のビルドガイドを元にしています。そのガイドが参考にしたサイトは次のとおりです。画像やコードは転載していません。</p><ul class="refs"><li><a href="https://te9no.github.io/NarehatePlayground/guides/equinox/" target="_blank" rel="noopener">NarehatePlayground のビルドガイド（te9no 氏）</a></li><li><a href="https://note.com/karakuri_plus/n/n63c9c0c66ec6" target="_blank" rel="noopener">karakuri_plus 氏の note 記事</a></li></ul></div></section>
 <section class="closing"><h2>困ったときは</h2><p>動かないときは USB を外して、該当する工程の向きとはんだ付けを見直してください。タッチが効かないときは、AMOLED のコネクタを挿し直します。</p><a class="primary" href="https://github.com/t-ogura/rmk-keyboard-pagaro" target="_blank" rel="noopener">ファームウェアのリポジトリ</a></section>
-</main><footer><span class="brand"><img src="assets/logo.png" width="640" height="276" alt="Pagaro"></span><p>v0.1 Build Guide · Preview 01</p><a href="https://github.com/t-ogura/rmk-keyboard-pagaro" target="_blank" rel="noopener">ファームウェア</a><button id="reset">チェックをリセット</button></footer><script src="assets/steps/figs.js?v=4"></script><script src="app.js?v=17"></script><script type="module" src="viewer.js?v=3"></script></body></html>
+</main><footer><span class="brand"><img src="assets/logo.png" width="640" height="276" alt="Pagaro"></span><p>v0.1 Build Guide · Preview 01</p><a href="https://github.com/t-ogura/rmk-keyboard-pagaro" target="_blank" rel="noopener">ファームウェア</a><button id="reset">チェックをリセット</button></footer><script src="assets/steps/figs.js?v=4"></script><script src="app.js?v=17"></script>
+<script src="keymap.js?v=2"></script><script type="module" src="viewer.js?v=3"></script></body></html>
