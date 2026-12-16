@@ -36,7 +36,7 @@ const optional=[['keyled','キー LED SK6812MINI-E','36','キー LED を付け�
 ['cushion','クッションフォーム（スイッチの下）','1 パック','TALPKEYBOARD の「Kelowna スイッチ用クッションフォーム（0.5mm/120pcs/キースポロン）」。基板の表側にキーごとに貼り、Mill-Max のキーとの高さの差（0.2 mm）を吸収できます']];
 // 入手先: id -> [[表示名, URL], ...]（2026-12-15 に各ページを開いて確認）
 const links={case:[['KBDfans','https://kbdfans.com/products/agar-mini-keyboard-case']],
-amoled:[['OLEDCORE（現在在庫切れ）','https://oledcore.com/products/2-1-inch-square-ltps-amoled-480x480-on-cell-touch']],
+amoled:[['OLEDCORE','https://oledcore.com/products/2-1-inch-square-ltps-amoled-480x480-on-cell-touch']],
 pga:[['千石電商','https://www.sengoku.co.jp/mod/sgk_cart/detail.php?code=EEHD-6H6N'],['スイッチサイエンス','https://www.switch-science.com/products/9907'],['Pimoroni（公式・英国）','https://shop.pimoroni.com/products/pga2350']],
 conthrough:[['遊舎工房（20ピン・高さ2.5mm）','https://shop.yushakobo.jp/products/31?variant=40815840067745']],
 socket:[['遊舎工房（MX用・10 個入り）','https://shop.yushakobo.jp/products/a01ps?variant=37665172521121']],
